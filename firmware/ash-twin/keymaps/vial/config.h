@@ -9,6 +9,10 @@
 
 #define RGB_MATRIX_SLEEP
 #define RGB_MATRIX_MAXIMUM_BRIGHTNESS 100
+#define RGB_MATRIX_SOLID_REACTIVE_GRADIENT_MODE
+
+// Tell the half without USB about key presses on the other half, so reactive effects cross the gap.
+#define SPLIT_TRANSPORT_MIRROR
 
 // Taps needed to lock a TT() layer.
 #define TAPPING_TOGGLE 3

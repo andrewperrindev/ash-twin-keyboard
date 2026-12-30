@@ -40,6 +40,24 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
 }
 
+// The effect to go back to after _RAISE. RGB_MATRIX_NONE when _RAISE isn't the top layer.
+static uint8_t original_effect = RGB_MATRIX_NONE;
+
+// Shows `raise_effect` (rgb_matrix_user.inc) while _RAISE is the top layer. Uses the _noeeprom calls so
+// that losing power on _RAISE can't leave it saved as the normal effect.
+layer_state_t layer_state_set_user(layer_state_t state) {
+    if (get_highest_layer(state) == _RAISE) {
+        if (original_effect == RGB_MATRIX_NONE) {
+            original_effect = rgb_matrix_get_mode();
+        }
+        rgb_matrix_mode_noeeprom(RGB_MATRIX_CUSTOM_raise_effect);
+    } else if (original_effect != RGB_MATRIX_NONE) {
+        rgb_matrix_mode_noeeprom(original_effect);
+        original_effect = RGB_MATRIX_NONE;
+    }
+    return state;
+}
+
 // The Keymap
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Base Mac Layout
