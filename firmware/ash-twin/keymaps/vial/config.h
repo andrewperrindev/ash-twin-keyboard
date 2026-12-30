@@ -8,4 +8,7 @@
 #define SERIAL_USART_PIN_SWAP
 
 #define RGB_MATRIX_SLEEP
-#define RGB_MATRIX_MAXIMUM_BRIGHTNESS 100  
+#define RGB_MATRIX_MAXIMUM_BRIGHTNESS 100
+
+// Taps needed to lock a TT() layer.
+#define TAPPING_TOGGLE 3

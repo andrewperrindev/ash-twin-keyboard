@@ -7,6 +7,11 @@
         "rows": 10,
         "cols": 9
     },
+    "customKeycodes": [
+        {"name": "GRD_Solid", "title": "RGB Solid Gradient", "shortName": "RGB\nSolid"},
+        {"name": "GRD_Splash", "title": "RGB Gradient Splash", "shortName": "RGB\nSplash"},
+        {"name": "GRD_Reactive", "title": "RGB Gradient Reactive", "shortName": "RGB\nReact"}
+    ],
     "layouts": {
         "keymap": [
             [{"x": 3}, "4,6", {"x": 7.5}, "9,6"],
